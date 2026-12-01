@@ -1,4 +1,4 @@
-FROM python:3.14-alpine AS builder
+FROM python:3.15-alpine AS builder
 
 RUN apk add --no-cache \
     gcc \
@@ -12,7 +12,7 @@ COPY Pipfile Pipfile.lock ./
 RUN pip install --no-cache-dir pipenv && \
     pipenv install --system --deploy --ignore-pipfile
 
-FROM python:3.14-alpine
+FROM python:3.15-alpine
 
 LABEL org.opencontainers.image.title="Simple KRR Dashboard" \
       org.opencontainers.image.description="KRR dashboard visualization" \
