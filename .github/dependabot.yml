@@ -59,6 +59,12 @@ updates:
       docker:
         patterns:
           - "*"
+    # Python must move together with the Pipfile, its lock and the CI matrix
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
     commit-message:
       prefix: fix
       include: scope
